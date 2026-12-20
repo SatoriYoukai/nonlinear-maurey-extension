@@ -16,21 +16,21 @@
 \hypersetup{pdfauthor={Siyuan Li},pdftitle={The sharp universal constant in nonlinear Maurey extension}}
 \title{The sharp universal constant in\\ nonlinear Maurey extension}
 \author{Siyuan Li}
-\date{}
+\date{\normalsize Revised version, December 20, 2026}
 \begin{document}
 \maketitle
 \vspace{-2em}
 \begin{abstract}
-Let $X,Y$ be real Banach spaces with $S_2(X),K_2(Y)<\infty$.
-Every Lipschitz map from a subset of $X$ into $Y$ extends to $X$
-with loss at most $S_2(X)K_2(Y)$.
-This proves a conjecture of Naor, Peres, Schramm and Sheffield.
-We give two proofs. The first extracts the extension from a scalar
-envelope on $X\times Y^*$ by taking limits of vertical differences.
-The second proves $e(M,Y)\le M_2(M)K_2(Y)$ for every metric space $M$
-of Markov type two. It uses harmonic interpolation on finite networks
-and, for nonempty data, yields an extension taking values in the
-closed convex hull of the prescribed values.
+For real Banach spaces $X,Y$ with finite quadratic constants,
+the nonlinear Maurey extension bound is $e(X,Y)\le S_2(X)K_2(Y)$.
+More generally, $e(M,Y)\le M_2(M)K_2(Y)$ for a metric space $M$ of
+Markov type two. Both bounds follow directly from earlier results of
+Ma Yicen and S.~S. Ajiev together with standard Banach space duality.
+We give a self-contained proof of the Banach space bound using a
+scalar envelope on $X\times Y^*$ and formalize it in Lean~4.
+We also give a fixed-time proof of the metric bound using harmonic
+interpolation on finite networks. For nonempty data the extension
+can take values in the closed convex hull of the prescribed values.
 \end{abstract}
 
 \section{The extension problem}
@@ -58,7 +58,10 @@ Naor, Peres, Schramm and Sheffield \cite[Theorem~2.4]{NPSS} proved
  e(X,Y)\le 24S_2(X)K_2(Y).
 \]
 They conjectured in \cite[Section~8, item~4]{NPSS} that the factor
-$24$ can be removed.
+$24$ can be removed. The resulting inequality, stated below, and
+its metric version in Theorem~\ref{general} are direct consequences
+of Ma's and Ajiev's results, as explained in Section~\ref{prior}.
+The first version of this paper overlooked Ma's preprint.
 
 \begin{theorem}\label{main}
 Suppose $S=S_2(X)$ and $K=K_2(Y)$ are finite. For any $A\subseteq X$
@@ -78,6 +81,51 @@ we divide by $\Lip(f)>0$ and rescale the extension at the end.
 The infimum defining $\Lip(f)$ satisfies every pairwise inequality
 by continuity.
 
+\subsection{Relation to earlier results}\label{prior}
+In a preprint dated December 2, 2026, Ma Yicen
+\cite[pp.~1--2, (1) and Theorems~1--2]{Ma} uses Ball's geometric-time
+Markov type $M_2^{\mathrm A}$ and linear Markov cotype
+$N_2^{\mathrm{lin}}$. For a metric space $M$ and a nonzero reflexive
+real Banach space $Y$, Ma's theorems give
+\[
+ e(M,Y)\le M_2^{\mathrm A}(M)N_2^{\mathrm{lin}}(Y)
+ \le M_2^{\mathrm A}(M) M_2^{\mathrm A}(Y^*)
+ \le M_2(M)M_2(Y^*).
+\]
+The first bound holds for the extension itself whenever both factors
+are finite. The last step follows by averaging the fixed-time estimate
+\eqref{mt} over an independent geometric time of mean $s>0$.
+The time-zero term vanishes.
+
+For a nonzero Banach space $E$ with $S=S_2(E)<\infty$,
+Ajiev's estimate \cite[Definition~9.4 and Theorem~9.4(a)]{A}
+gives $M_2(E)\le S$. To check the normalization, for $u,v\in E$,
+\[
+ t\longmapsto \n{v+t(u-v)}^2-S^2t^2\n{u-v}^2
+\]
+is continuous and midpoint concave by \eqref{smooth}, hence concave.
+At $0<\mu<1$, this gives
+\[
+ \mu\n{u}^2+(1-\mu)\n{v}^2
+ \le \n{\mu u+(1-\mu)v}^2+S^2\mu(1-\mu)\n{u-v}^2 .
+\]
+Thus in \cite[Definition~2.16]{AI} we can take $q=2$ and
+$h_s(\mu)=S^2$. The constant in \cite[Theorem~9.4(a)]{A} becomes
+$\big(\inf_{0<\mu\le1/2}S^2/(1-\mu)\big)^{1/2}=S$.
+Lemma~\ref{centered} below proves this estimate directly.
+
+By duality, \eqref{convex} implies reflexivity of $Y$ and
+$S_2(Y^*)\le K$ as recalled in Section~\ref{sec:envelope}.
+Applying Ajiev's estimate to $Y^*$ in the preceding chain gives
+the metric bound $M_2(M)K$. Taking $M=X$ and applying it again
+to $X$ gives the bound of Theorem~\ref{main}.
+The range assertion in Theorem~\ref{general} also follows from
+Ma's proof \cite[Section~3, pp.~3--4]{Ma}. His finite extensions
+take values in the convex hull of the data. In the reflexive case,
+intersecting the balls in the compactness argument with the weakly
+closed convex hull preserves both compactness and finite feasibility.
+
+\subsection{The two proofs}
 The first proof adapts the Hilbert space construction of Azagra, Le Gruyer
 and Mudarra \cite[Theorem~2]{ALM}. The envelope argument is a midpoint
 version of the insertion arguments of Kry\v{s}tof
@@ -86,14 +134,17 @@ version of the insertion arguments of Kry\v{s}tof
 and vertical increments. A rectangle estimate then controls exactly
 the part of the derivative that defines the extension.
 
-The second proof sharpens the bound $6M_2(M)K_2(Y)$ in Ball's
-extension theorem as recorded in \cite[Theorem~2.2]{NPSS}.
-Ajiev \cite[Theorem~9.4(a) and Remark~9.5(a)]{A} discusses the
-Markov type estimate and obtains the factor $6$ in the $L_p$ to
-$L_q$ problem. We include a short proof of the needed Markov type
-bound. The passage from weighted energies to Lipschitz constraints
-uses convex separation, as in \cite[Section~7]{Basso}. The key estimate
-comes from adding holding weights at the prescribed vertices.
+Ball's extension theorem is recorded in \cite[Theorem~2.2]{NPSS}
+with the bound $6M_2(M)K_2(Y)$. Ajiev \cite[Remark~9.5(a)]{A}
+reports the factor $6$ for the $L_p$ to $L_q$ problem.
+Our second proof gives the metric bound above by adding holding
+weights at the prescribed vertices and estimating the drift over
+a fixed number of steps. It shares harmonic interpolation and
+convex separation with Ma's network argument
+\cite[Section~3]{Ma}, which uses an Abel kernel and a trace
+Laplacian. See also \cite[Section~7]{Basso} for separation in
+finite extension problems. Neither proof below requires the
+estimates cited in Section~\ref{prior} as inputs.
 
 \section{An envelope on a product space}\label{sec:envelope}
 
@@ -458,14 +509,16 @@ Apply Theorem~\ref{main}.
 \end{proof}
 
 \section*{Scope of the Lean formalization}
-The accompanying Lean~4 project concerns Theorem~\ref{main}.
+The accompanying Lean~4 project proves Theorem~\ref{main}
+and verifies sharpness of the universal coefficient on the real line.
 It uses the envelope construction of Section~\ref{sec:envelope}
 with the given real norms and arbitrary subsets. In the formal proof
 of \eqref{mixed}, rational dilations give a quadratic inequality which
 extends to all real parameters by continuity of the polynomial. Its
 discriminant yields the product bound. The Markov type argument,
 the convex hull conclusion and the separate calculation of
-the $L_p$ constants are paper proofs.
+the $L_p$ constants are paper proofs. The formal proof is independent
+of the derivation from Ma and Ajiev in Section~\ref{prior}.
 
 \paragraph{AI disclosure.}
 Siyuan Li set the research goals and acceptance criteria.
@@ -474,6 +527,13 @@ manuscript, wrote the Lean code and performed internal AI reviews.
 No independent human peer review is claimed.
 
 \begin{thebibliography}{9}
+\bibitem{AI} S.~S. Ajiev,
+\emph{H\"older analysis and geometry on Banach spaces: homogeneous
+homeomorphisms and commutative group structures, approximation and
+Tzar'kov's phenomenon. Part I},
+Eurasian Math. J. \textbf{5} (2014), no.~1, 7--60.
+\href{https://emj.enu.kz/index.php/main/article/download/561/365/902}{Definition~2.16, p.~28}.
+
 \bibitem{A} S.~S. Ajiev,
 \emph{H\"older analysis and geometry on Banach spaces: homogeneous
 homeomorphisms and commutative group structures, approximation and
@@ -497,6 +557,11 @@ Anal. Geom. Metr. Spaces \textbf{6} (2018), 174--191.
 Insertion of $C^{1,\omega}$ or $C^{1,\omega}_{\mathrm{loc}}$ functions},
 Comment. Math. Univ. Carolin. \textbf{59} (2018), 223--231.
 \href{https://dml.cz/dmlcz/147254}{DML-CZ, p.~227}.
+
+\bibitem{Ma} Ma Yicen,
+\emph{A sharp Markov type--cotype dual estimate and Lipschitz extension},
+Zenodo preprint, December 2, 2026.
+\href{https://doi.org/10.5281/zenodo.24750963}{doi:10.5281/zenodo.24750963}.
 
 \bibitem{NPSS} A. Naor, Y. Peres, O. Schramm and S. Sheffield,
 \emph{Markov chains in smooth Banach spaces and Gromov hyperbolic metric spaces},
