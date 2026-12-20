@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Lip}{\operatorname{Lip}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\en}{\mathcal E}
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfauthor={Siyuan Li},pdftitle={The sharp universal constant in nonlinear Maurey extension}}
+\title{The sharp universal constant in\\ nonlinear Maurey extension}
+\author{Siyuan Li}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Let $X,Y$ be real Banach spaces with $S_2(X),K_2(Y)<\infty$.
+Every Lipschitz map from a subset of $X$ into $Y$ extends to $X$
+with loss at most $S_2(X)K_2(Y)$.
+This proves a conjecture of Naor, Peres, Schramm and Sheffield.
+We give two proofs. The first extracts the extension from a scalar
+envelope on $X\times Y^*$ by taking limits of vertical differences.
+The second proves $e(M,Y)\le M_2(M)K_2(Y)$ for every metric space $M$
+of Markov type two. It uses harmonic interpolation on finite networks
+and, for nonempty data, yields an extension taking values in the
+closed convex hull of the prescribed values.
+\end{abstract}
+
+\section{The extension problem}
+
+For a metric space $M$ and a real Banach space $Y$, let $e(M,Y)$ be
+the infimum of the constants $C\ge 0$ for which every Lipschitz map
+$f\colon A\to Y$, $A\subseteq M$, has an extension $F\colon M\to Y$
+with $\Lip(F)\le C\Lip(f)$. We take the Lipschitz constant of a map
+on at most one point to be zero. For nonzero real Banach spaces $X,Y$
+we use the normalizations of \cite[(4), (6)]{NPSS}. Thus $S_2(X)$
+and $K_2(Y)$ are the least positive $S$ and $K$, respectively, such
+that
+\begin{align}
+ \n{x+h}^2+\n{x-h}^2&\le 2\n{x}^2+2S^2\n{h}^2
+      &&(x,h\in X),\label{smooth}\\
+ \n{y+u}^2+\n{y-u}^2&\ge 2\n{y}^2+2K^{-2}\n{u}^2
+      &&(y,u\in Y).\label{convex}
+\end{align}
+A missing constant is interpreted as infinity. Setting $x=0$ or
+$y=0$ shows that the constants are at least one. The admissible sets
+are closed in $[1,\infty)$ by continuity, so finite infima are attained.
+
+Naor, Peres, Schramm and Sheffield \cite[Theorem~2.4]{NPSS} proved
+\[
+ e(X,Y)\le 24S_2(X)K_2(Y).
+\]
+They conjectured in \cite[Section~8, item~4]{NPSS} that the factor
+$24$ can be removed.
+
+\begin{theorem}\label{main}
+Suppose $S=S_2(X)$ and $K=K_2(Y)$ are finite. For any $A\subseteq X$
+and any Lipschitz $f\colon A\to Y$ there is a map $F\colon X\to Y$
+such that
+\[
+ F|_A=f,\qquad
+ \n{F(x)-F(y)}\le SK\,\Lip(f)\n{x-y}\qquad(x,y\in X).
+\]
+In particular $e(X,Y)\le S_2(X)K_2(Y)$.
+\end{theorem}
+
+The identity on the real line forces the universal coefficient to be at
+least one. Throughout, empty data and constant data admit constant
+extensions, which also settle the cases of zero spaces. Otherwise
+we divide by $\Lip(f)>0$ and rescale the extension at the end.
+The infimum defining $\Lip(f)$ satisfies every pairwise inequality
+by continuity.
+
+The first proof adapts the Hilbert space construction of Azagra, Le Gruyer
+and Mudarra \cite[Theorem~2]{ALM}. The envelope argument is a midpoint
+version of the insertion arguments of Kry\v{s}tof
+\cite[Theorem~3.1]{K} and Azagra and Mudarra
+\cite[Lemmas~3.3--3.4]{AM}. We keep separate bounds for horizontal
+and vertical increments. A rectangle estimate then controls exactly
+the part of the derivative that defines the extension.
+
+The second proof sharpens the bound $6M_2(M)K_2(Y)$ in Ball's
+extension theorem as recorded in \cite[Theorem~2.2]{NPSS}.
+Ajiev \cite[Theorem~9.4(a) and Remark~9.5(a)]{A} discusses the
+Markov type estimate and obtains the factor $6$ in the $L_p$ to
+$L_q$ problem. We include a short proof of the needed Markov type
+bound. The passage from weighted energies to Lipschitz constraints
+uses convex separation, as in \cite[Section~7]{Basso}. The key estimate
+comes from adding holding weights at the prescribed vertices.
+
+\section{An envelope on a product space}\label{sec:envelope}
+
+\subsection{Duality}
+Put $Z=Y^*$. We first establish
+\begin{equation}\label{dual}
+ \n{z+v}^2+\n{z-v}^2\le 2\n{z}^2+2K^2\n{v}^2
+ \qquad(z,v\in Z).
+\end{equation}
+For $w\in Z$ we have
+$\n{w}^2=\sup_{b\in Y}(2w(b)-\n{b}^2)$.
+Indeed the upper bound follows by completing the square. For the
+reverse bound take $b$ equal to $\n{w}$ times a unit vector on which
+$w$ is arbitrarily close to its norm. Use $b=0$ for $w=0$.
+For $z+v$ and $z-v$ take the two independent arguments to be
+$y+u$ and $y-u$. Their joint supremum gives \eqref{dual}, since
+\begin{align*}
+ 4z(y)+4v(u)-\n{y+u}^2-\n{y-u}^2
+ &\le 4z(y)+4v(u)-2\n{y}^2-2K^{-2}\n{u}^2\\
+ &\le 2\n{z}^2+2K^2\n{v}^2 .
+\end{align*}
+
+We will use the surjectivity of the evaluation isometry
+$J\colon Y\to Z^*$, where $Jy(z)=z(y)$. Here is a direct argument.
+For $\ell\in Z^*$ of norm one and $0<t<1$, choose unit vectors
+$z\in Z$ and $y\in Y$ in succession with
+$\ell(z)>1-t^2$ and $z(y)>1-t^2$. For every unit $v\in Z$,
+\begin{align*}
+ 2-2t^2+t(\ell(v)-v(y))
+ &\le \ell(z+tv)+(z-tv)(y)\\
+ &\le \n{z+tv}+\n{z-tv}\le 2+K^2t^2 .
+\end{align*}
+The last step uses $2r\le1+r^2$ and \eqref{dual}. Testing also
+$-v$ gives $\n{\ell-Jy}\le (K^2+2)t$. By Hahn--Banach, $J$ is
+isometric, so $J(Y)$ is closed by completeness. Letting $t$ decrease
+to zero and using homogeneity proves that $Y$ is reflexive.
+
+\subsection{Two barriers and a maximal minorant}
+Fix a nonempty $A$ and a $1$-Lipschitz map $f\colon A\to Y$.
+For $p=(x,z)$ and $d=(h,v)$ in $X\times Z$ put
+\[
+ Q(d)=S^2\n{h}^2+K^2\n{v}^2,\qquad
+ \Delta_d^2 g(p)=g(p+d)+g(p-d)-2g(p).
+\]
+For each $a\in A$ define
+\[
+ P_a^\pm(x,z)=z(f(a))\ \pm\ \tfrac12(\n{x-a}^2+\n{z}^2).
+\]
+Every lower barrier lies below every upper barrier. Indeed, for $a,b\in A$,
+\[
+ z(f(a)-f(b))\le \n{z}(\n{x-a}+\n{x-b})
+ \le \n{z}^2+\tfrac12(\n{x-a}^2+\n{x-b}^2).
+\]
+By \eqref{smooth} and \eqref{dual},
+$\Delta_d^2P_a^+\le Q(d)$ and $\Delta_d^2P_a^-\ge -Q(d)$.
+
+Let $\mathcal C$ consist of all real-valued functions $g$ on
+$X\times Z$ satisfying
+\[
+ g\le P_a^+\quad(a\in A),\qquad
+ 2g(p)\le g(p+d)+g(p-d)+Q(d)\quad(p,d\in X\times Z).
+\]
+Every $P_a^-$ belongs to this family. The pointwise supremum
+$G(p)=\sup_{g\in\mathcal C}g(p)$ is therefore finite everywhere and
+$P_a^-\le G\le P_a^+$ for every $a$. Moreover, $G\in\mathcal C$.
+To see this, replace $g$ by $G$ on the right of the defining inequality
+and then take the supremum on the left.
+
+For fixed $d$ consider
+\[
+ H(p)=\tfrac12\big(G(p+d)+G(p-d)-Q(d)\big).
+\]
+The bound on $\Delta_d^2P_a^+$ gives $H\le P_a^+$ for all $a$.
+For any $e$ we have
+\[
+ \Delta_e^2 H(p)
+ =\tfrac12\big(\Delta_e^2G(p+d)+\Delta_e^2G(p-d)\big)
+ \ge -Q(e).
+\]
+Thus $H\in\mathcal C$ and $H\le G$. This proves the two estimates
+\begin{equation}\label{both}
+ |\Delta_d^2G(p)|\le Q(d),\qquad
+ |G(a,z)-z(f(a))|\le\tfrac12\n{z}^2\quad(a\in A).
+\end{equation}
+
+\subsection{Vertical slopes}
+Define, for $n\ge0$,
+\[
+ D_n(x,z)=2^n\big(G(x,2^{-n}z)-G(x,0)\big).
+\]
+Taking $p=(x,2^{-n-1}z)$ and $d=(0,2^{-n-1}z)$ in \eqref{both} gives
+\[
+ |D_{n+1}(x,z)-D_n(x,z)|\le 2^{-n-2}K^2\n{z}^2 .
+\]
+The bound is summable, so $D(x,z)=\lim_n D_n(x,z)$ exists.
+At $a\in A$ we have $G(a,0)=0$ and
+$|D_n(a,z)-z(f(a))|\le 2^{-n-1}\n{z}^2$. Thus $D(a,z)=z(f(a))$.
+For every $x$, the function $D(x,\cdot)$ is additive. Indeed,
+\eqref{both} gives
+\[
+ |D_n(x,z+v)+D_n(x,z-v)-2D_n(x,z)|\le 2^{-n}K^2\n{v}^2 .
+\]
+The limit satisfies the midpoint identity and vanishes at zero.
+Taking $v=z$ first gives doubling, and applying the identity at
+$(z+v)/2$ with increment $(z-v)/2$ gives additivity.
+
+\subsection{The mixed estimate}
+The mixed difference
+\[
+ R(x,y,z)=G(x,z)-G(x,0)-G(y,z)+G(y,0)
+\]
+is the difference of the two second differences at
+$((x+y)/2,z/2)$ with increments $((x-y)/2,\pm z/2)$.
+Consequently
+\[
+ |R(x,y,z)|\le\tfrac12\big(S^2\n{x-y}^2+K^2\n{z}^2\big).
+\]
+Subdivide the segment from $y$ to $x$ into $2^n$ equal parts and
+apply this estimate on each part with vertical increment $2^{-n}z$.
+The signed mixed differences telescope. Multiplying the resulting
+bound by $2^n$ gives
+\[
+ |D_n(x,z)-D_n(y,z)|
+ \le\tfrac12\big(S^2\n{x-y}^2+K^2\n{z}^2\big).
+\]
+In the limit the additive function $d(z)=D(x,z)-D(y,z)$ is bounded
+on the unit ball, hence continuous and real linear. Indeed if the
+bound is $B$, then $\n{z}\le 1/m$ implies $|d(z)|\le B/m$ for
+positive integers $m$, and rational homogeneity extends by continuity.
+For $x\ne y$ and $z\ne0$ apply the limit bound to $tz$ with
+$t=S\n{x-y}/(K\n{z})$ and divide by $t$. Including the trivial cases,
+\begin{equation}\label{mixed}
+ |D(x,z)-D(y,z)|\le SK\n{x-y}\n{z}.
+\end{equation}
+
+Taking $y=a\in A$ shows that $D(x,\cdot)$ belongs to $Z^*$, since
+$D(a,\cdot)=Jf(a)$. Define $F(x)$ by $JF(x)=D(x,\cdot)$.
+Surjectivity and isometry of $J$ give existence and uniqueness,
+$F|_A=f$, and $\Lip(F)\le SK$ by \eqref{mixed}. This proves
+Theorem~\ref{main} for the entire set $A$ at once.
+
+\section{Extension from spaces of Markov type two}\label{sec:markov}
+
+Let $M_2(M)$ be the least $T\ge 1$ such that every stationary reversible
+Markov chain $(Z_k)$ on a finite set $V$, every map $x\colon V\to M$
+and every positive integer $n$ satisfy
+\begin{equation}\label{mt}
+ \E d(x_{Z_n},x_{Z_0})^2
+ \le nT^2 \E d(x_{Z_1},x_{Z_0})^2 .
+\end{equation}
+Here $d$ denotes the distance in $M$. A chain is stationary and
+reversible if it starts with a probability vector $\pi$ and its
+transition matrix $P$ satisfies $\pi_iP_{ij}=\pi_jP_{ji}$.
+This identity makes a finite trajectory and its reversal equal in law.
+As before, a finite infimum is admissible.
+
+\begin{theorem}\label{general}
+Let $M$ be a metric space with $T=M_2(M)<\infty$ and suppose
+\eqref{convex} holds. For every nonempty $A\subseteq M$, each
+$1$-Lipschitz $f\colon A\to Y$ admits an extension
+\[
+ F\colon M\to\overline{\co} f(A),\qquad \Lip(F)\le TK.
+\]
+In particular $e(M,Y)\le M_2(M)K_2(Y)$ when $K_2(Y)<\infty$.
+\end{theorem}
+
+The proof uses fixed finite trajectories. We first record the
+estimate on the source that recovers Theorem~\ref{main} from
+Theorem~\ref{general}.
+
+\subsection{Centering only the interior steps}
+\begin{lemma}\label{centered}
+Under \eqref{smooth}, if $g$ is a finitely supported $X$-valued
+random variable with mean $m$, then for every $a\in X$,
+\begin{equation}\label{center}
+ \E\n{a+g-m}^2\le \n{a}^2+S^2\E\n{g}^2.
+\end{equation}
+Consequently $M_2(X)\le S$.
+\end{lemma}
+
+\begin{proof}
+Set $b=a-m$, $C=S^2\E\n{g}^2$, and
+$\phi(t)=\E\n{b+tg}^2-Ct^2$. By \eqref{smooth} this function is
+midpoint concave, and continuity makes it concave. For $s>0$,
+Jensen's inequality and convexity of the squared norm give
+\[
+ \phi(-s)\ge \n{b-sm}^2-Cs^2
+ \ge (1+s)\n{b}^2-s\n{a}^2-Cs^2 ,
+\]
+since $(1+s)b=(b-sm)+sa$. Concavity yields
+$(1+s)\phi(0)\ge\phi(-s)+s\phi(1)$. Combining these inequalities
+and letting $s\downarrow0$ gives $\phi(1)\le\n{a}^2$, as required.
+
+For \eqref{mt} with values $x_i\in X$, write $g_{ij}=x_j-x_i$ and
+$m_i=\sum_jP_{ij}g_{ij}$. Form
+\[
+ W=x_{Z_n}-x_{Z_0}-\sum_{k=1}^{n-1}m_{Z_k}.
+\]
+The first increment is $g_{Z_0 Z_1}$. For $1\le k<n$ add
+$g_{Z_k Z_{k+1}}-m_{Z_k}$ to the current sum. Conditional on
+$Z_0,\ldots,Z_k$, \eqref{center} bounds the increase in expected
+squared norm by $S^2$ times the conditional second moment of
+$g_{Z_k Z_{k+1}}$. Stationarity and $S\ge1$ therefore give
+\[
+ \E\n{W}^2\le nS^2\E\n{x_{Z_1}-x_{Z_0}}^2.
+\]
+On the reversed path the sum of interior drifts is unchanged, so
+$x_{Z_n}-x_{Z_0}=(W-W^{\rm rev})/2$. Convexity of the squared norm
+and reversal invariance give \eqref{mt} with $T=S$.
+\end{proof}
+
+\subsection{A weighted estimate for harmonic interpolation}
+We prove Theorem~\ref{general}. First take a finite set $V\subset M$
+of at least two points and a nonempty boundary $B\subseteq V\cap A$.
+Give distinct vertices symmetric weights $c_{ij}=c_{ji}>0$ and put
+$c_{ii}=0$, $d_i=\sum_j c_{ij}$. Write
+\[
+ E_M=\sum_{i,j\in V}c_{ij}d(i,j)^2,\qquad
+ E_h=\sum_{i,j\in V}c_{ij}\n{h_i-h_j}^2
+\]
+for the energy of the given metric and that of a map $h\colon V\to Y$.
+Both sums count each pair twice. Let $h$ be the harmonic interpolation
+\[
+ h_i=f(i)\quad(i\in B),\qquad
+ d_i h_i=\sum_j c_{ij}h_j\quad(i\notin B).
+\]
+It exists in the compact convex hull $C_B=\co f(B)$. Indeed the update
+of all interior values by the displayed averages is a contraction in
+the supremum norm, since $\max_{i\notin B}\sum_{j\notin B}c_{ij}/d_i<1$
+when there is an interior. Starting in $C_B$ keeps all iterates there.
+Our claim is
+\begin{equation}\label{energy}
+ E_h\le K^2T^2 E_M .
+\end{equation}
+
+For $R>0$ add a loop of weight $R$ at each boundary vertex.
+Let $\pi_i=d_i+R\mathbf{1}_{i\in B}$ and use transitions
+$P_{ij}=c_{ij}/\pi_i$ for $i\ne j$, completing each row with a
+holding probability. We integrate against the stationary reversible
+path measure with initial masses $\pi_i$, writing $\E_R$ for this
+unnormalized integral. Multiplication by $\sum_i\pi_i$ converts
+\eqref{mt} to this convention. Neither energy depends on $R$, and the
+mean increment $\mu_i=\sum_jP_{ij}(h_j-h_i)$ vanishes off $B$.
+In particular
+\begin{equation}\label{drift}
+ D_R^2:=\sum_i\pi_i\n{\mu_i}^2
+ =\sum_{i\in B}\frac{\n{\sum_j c_{ij}(h_j-h_i)}^2}{d_i+R}
+ \longrightarrow 0 .
+\end{equation}
+
+To see how the energy enters, for $u\in Y$ choose a norming functional
+and multiply it by $2\n{u}$, obtaining $\lambda_u\in Y^*$ with
+$\n{\lambda_u}=2\n{u}$ and $\lambda_u(u)=2\n{u}^2$.
+Use $\lambda_0=0$. For every $v\in Y$,
+\begin{equation}\label{support}
+ \n{u+v}^2\ge\n{u}^2+\lambda_u(v)+K^{-2}\n{v}^2.
+\end{equation}
+Indeed, $\psi(t)=\n{u+tv}^2-K^{-2}t^2\n{v}^2$ is convex by
+\eqref{convex} and continuity. The bound
+$\n{u+tv}^2\ge\n{u}^2+t\lambda_u(v)$ follows by completing the square.
+Thus $(\psi(t)-\psi(0))/t\ge\lambda_u(v)-tK^{-2}\n{v}^2$ for $t>0$.
+Compare with the slope at $t=1$ and let $t\downarrow0$.
+
+Write $U_k=h_{Z_k}-h_{Z_0}$. Applying \eqref{support} to $U_k$ and the
+next increment, conditioning on the past and integrating, we get
+\begin{align*}
+ \E_R\n{U_{k+1}}^2
+ &\ge \E_R\n{U_k}^2+K^{-2}E_h
+         -2\E_R\big[\n{U_k}\n{\mu_{Z_k}}\big]\\
+ &\ge \E_R\n{U_k}^2+K^{-2}E_h-2k\sqrt{E_h}\,D_R .
+\end{align*}
+Here each step has integrated squared norm $E_h$ by stationarity.
+The triangle inequality in $L_2$ gives
+$(\E_R\n{U_k}^2)^{1/2}\le k\sqrt{E_h}$, and we used Cauchy--Schwarz.
+Summing up to time $n$ yields
+\[
+ nK^{-2}E_h-n(n-1)\sqrt{E_h}\,D_R\le \E_R\n{U_n}^2 .
+\]
+When both endpoints belong to $B$, $\n{U_n}\le d(Z_n,Z_0)$.
+The remaining trajectories have mass at most
+$2\sum_{i\notin B}d_i$ by stationarity. Thus \eqref{mt}, applied to
+the inclusion of $V$ in $M$, gives
+\[
+ \E_R\n{U_n}^2\le nT^2E_M+
+ 2\operatorname{diam}(C_B)^2\sum_{i\notin B}d_i.
+\]
+For each fixed $n$ let $R\to\infty$ in the combined inequalities
+using \eqref{drift}. Now divide by $n$ and let $n\to\infty$.
+This proves \eqref{energy}.
+
+\subsection{Simultaneous bounds and the whole domain}
+For the unordered pairs in $V$, consider the set of vectors
+$(t_{ij})_{i<j}$ for which some map $h\colon V\to C_B$ agreeing
+with $f$ on $B$ satisfies $\n{h_i-h_j}^2\le t_{ij}$ for every pair.
+Fix any order on $V$. This set is convex by convexity of the squared
+norm. It is the sum of a compact set and the nonnegative orthant,
+hence closed. If the vector $(K^2T^2d(i,j)^2)_{i<j}$ lay outside,
+strict separation would give a linear functional taking a strictly
+smaller value there than its infimum over the set. Its coefficients
+are nonnegative by upward closure. They can be made strictly positive
+by adding a small common number, since all coordinates in the set
+are nonnegative and the gap is strict. Using these coefficients as
+symmetric edge weights contradicts \eqref{energy}. We have proved
+simultaneous extension on $V$, also immediate when $V$ is a singleton.
+
+Fix $a_0\in A$ and put $C=\overline{\co} f(A)$. For each $x\in M$ take
+the weakly compact set
+\[
+ C\cap\{y\in Y:\n{y-f(a_0)}\le TK d(x,a_0)\}.
+\]
+Indeed $Y$ is reflexive by the duality argument of
+Section~\ref{sec:envelope}, so closed balls are weakly compact by
+Banach--Alaoglu, and closed convex sets are weakly closed by separation.
+The product of these sets is compact by Tychonoff's theorem.
+Every prescribed-value constraint and every pairwise Lipschitz bound
+is weakly closed in the corresponding coordinates. Any finite list
+of constraints is feasible by taking the points involved together
+with $a_0$ as $V$ and $B=V\cap A$. Fill unused coordinates with
+$f(a_0)$. Compactness gives all constraints at once. This proves
+Theorem~\ref{general} and, by Lemma~\ref{centered}, gives the second
+proof of Theorem~\ref{main}.
+
+\section{The Lebesgue space bound}
+
+\begin{corollary}
+For arbitrary measure spaces and real-valued functions,
+\[
+ e(L_p,L_q)\le\sqrt{\frac{p-1}{q-1}}
+ \qquad(2\le p<\infty,\quad 1<q\le2).
+\]
+\end{corollary}
+
+\begin{proof}
+We recall the relevant norm estimates to make the constants explicit.
+For $2<r<\infty$ and simple $L_r$ functions $x,h$, put $w=x+th$.
+Where $\n{w}_r>0$, differentiation gives
+\[
+ \frac{d^2}{dt^2}\n{w}_r^2
+ \le 2(r-1)\n{w}_r^{2-r}\int |w|^{r-2}|h|^2
+ \le 2(r-1)\n{h}_r^2 .
+\]
+Indeed the outer function $s^{2/r}$ in
+$(\int|w|^r)^{2/r}$ has nonpositive second derivative, and the last
+step is H\"older's inequality. If $w$ vanishes in $L_r$ at some $t_0$,
+the whole function is $(t-t_0)^2\n{h}_r^2$, giving the same bound.
+Subtracting $(r-1)t^2\n{h}_r^2$ now gives a concave function.
+The midpoint inequality at $t=\pm1$ and density prove
+\eqref{smooth} with $S^2=r-1$. For $r=2$ use the parallelogram law.
+
+For $r=q/(q-1)$ set $c=r-1$. If $y,u\in L_q$ and $z,v\in L_r$,
+dual pairing and the estimate just proved give
+\begin{align*}
+ \n{y+u}_q^2+\n{y-u}_q^2
+ &\ge 4\int yz+4\int uv-\n{z+v}_r^2-\n{z-v}_r^2\\
+ &\ge 4\int yz+4\int uv-2\n{z}_r^2-2c\n{v}_r^2 .
+\end{align*}
+Taking the supremum over $z,v$ yields
+$2\n{y}_q^2+2c^{-1}\n{u}_q^2$. Indeed a nonzero $y$ is normed by
+$\operatorname{sgn}(y)|y|^{q-1}/\n{y}_q^{q-1}$ in $L_r$, and
+likewise for $u$. Thus \eqref{convex} holds with $K^2=c=1/(q-1)$.
+Apply Theorem~\ref{main}.
+\end{proof}
+
+\section*{Scope of the Lean formalization}
+The accompanying Lean~4 project concerns Theorem~\ref{main}.
+It uses the envelope construction of Section~\ref{sec:envelope}
+with the given real norms and arbitrary subsets. In the formal proof
+of \eqref{mixed}, rational dilations give a quadratic inequality which
+extends to all real parameters by continuity of the polynomial. Its
+discriminant yields the product bound. The Markov type argument,
+the convex hull conclusion and the separate calculation of
+the $L_p$ constants are paper proofs.
+
+\paragraph{AI disclosure.}
+Siyuan Li set the research goals and acceptance criteria.
+OpenAI Codex with GPT models developed the proofs, drafted the
+manuscript, wrote the Lean code and performed internal AI reviews.
+No independent human peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{A} S.~S. Ajiev,
+\emph{H\"older analysis and geometry on Banach spaces: homogeneous
+homeomorphisms and commutative group structures, approximation and
+Tzar'kov's phenomenon. Part II},
+Eurasian Math. J. \textbf{5} (2014), no.~2, 7--51.
+\href{https://www.mathnet.ru/eng/emj155}{MathNet, pp.~27--28}.
+
+\bibitem{ALM} D. Azagra, E. Le Gruyer and C. Mudarra,
+\emph{Kirszbraun's theorem via an explicit formula},
+\href{https://arxiv.org/pdf/1810.10288v3}{arXiv:1810.10288v3}, 2020.
+
+\bibitem{AM} D. Azagra and C. Mudarra,
+\emph{$C^{1,\omega}$ extension formulas for $1$-jets on Hilbert spaces},
+\href{https://arxiv.org/pdf/1912.13317v7}{arXiv:1912.13317v7}, 2021.
+
+\bibitem{Basso} G. Basso, \emph{Lipschitz extensions to finitely many points},
+Anal. Geom. Metr. Spaces \textbf{6} (2018), 174--191.
+\href{https://doi.org/10.1515/agms-2018-0010}{doi:10.1515/agms-2018-0010}.
+
+\bibitem{K} V. Kry\v{s}tof, \emph{Generalized versions of Ilmanen lemma:
+Insertion of $C^{1,\omega}$ or $C^{1,\omega}_{\mathrm{loc}}$ functions},
+Comment. Math. Univ. Carolin. \textbf{59} (2018), 223--231.
+\href{https://dml.cz/dmlcz/147254}{DML-CZ, p.~227}.
+
+\bibitem{NPSS} A. Naor, Y. Peres, O. Schramm and S. Sheffield,
+\emph{Markov chains in smooth Banach spaces and Gromov hyperbolic metric spaces},
+\href{https://arxiv.org/pdf/math/0410422v1}{arXiv:math/0410422v1}, 2004.
+Published in Duke Math. J. \textbf{134} (2006), 165--197.
+\href{https://doi.org/10.1215/S0012-7094-06-13415-4}{doi:10.1215/S0012-7094-06-13415-4}.
+\end{thebibliography}
+\end{document}
